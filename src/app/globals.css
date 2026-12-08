@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #0c0b0a;
+  --color-coal: #161412;
+  --color-bone: #f3eee4;
+  --color-ash: #8b857c;
+  --color-blood: #d7262e;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-anton);
+  --font-type: var(--font-elite);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-bone);
+}
+
+@layer components {
+  .label {
+    @apply font-mono text-[11px] uppercase tracking-[0.2em] text-ash;
+  }
+  .input {
+    @apply w-full appearance-none rounded-none border border-bone/20 bg-coal px-3 py-2.5 font-mono text-sm text-bone outline-none transition focus:border-blood;
+  }
+  select.input {
+    @apply pr-10;
+    background-image: linear-gradient(45deg, transparent 50%, var(--color-blood) 50%),
+      linear-gradient(-45deg, transparent 50%, var(--color-blood) 50%);
+    background-position:
+      right 18px center,
+      right 13px center;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-blood px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-bone transition hover:bg-bone hover:text-ink;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 border border-bone/25 px-4 py-3 font-mono text-xs uppercase tracking-[0.2em] text-bone transition hover:border-bone;
+  }
+  .card-shadow {
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.06),
+      0 24px 48px -12px rgb(0 0 0 / 0.8);
+  }
+}
+
+.grain {
+  background-image: radial-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+.redacted {
+  background: var(--color-bone);
+  color: transparent;
+  user-select: none;
+}
+
+/* Printable business-card sheets: hidden on screen, the only thing on paper. */
+.print-sheets {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.5in 0.75in;
+  }
+  body {
+    background: white;
+  }
+  .site {
+    display: none !important;
+  }
+  .print-sheets {
+    display: block;
+  }
+  .print-page {
+    display: grid;
+    grid-template-columns: repeat(2, 3.5in);
+    grid-auto-rows: 2in;
+    break-after: page;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .print-page:last-child {
+    break-after: auto;
+  }
+  .print-card {
+    width: 3.5in;
+    height: 2in;
+    outline: 0.5pt dashed #bbb;
+  }
+}
